@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>University Lost & Found</title>
+
+    <style>
+        /* BASIC RESET */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f2f2f2;
+            padding:20px;
+        }
+
+        /* HEADER */
+        header{
+            background:#003366;
+            color:white;
+            padding:20px;
+            text-align:center;
+            border-radius:10px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* NAVIGATION */
+        nav ul{
+            display:flex;
+            justify-content:center;
+            gap:30px;
+            list-style:none;
+            margin-top:15px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#ffcc00;
+        }
+
+        /* MAIN SECTION */
+        .container{
+            margin-top:30px;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        h2{
+            margin-bottom:10px;
+            color:#003366;
+        }
+
+        /* FORM STYLING */
+        form{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:20px;
+        }
+
+        form input, form select, form textarea{
+            width:100%;
+            padding:10px;
+            border:1px solid #aaa;
+            border-radius:8px;
+        }
+
+        form label{
+            font-weight:bold;
+        }
+
+        .full{
+            grid-column:span 2;
+        }
+
+        button{
+            padding:12px 20px;
+            background:#003366;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#ffcc00;
+            color:black;
+        }
+
+        /* TABLE STYLING */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table th, table td{
+            border:1px solid #666;
+            padding:10px;
+            text-align:center;
+        }
+
+        table th{
+            background:#003366;
+            color:white;
+        }
+
+        /* CARD GRID FOR IMAGES */
+        .grid{
+            margin-top:20px;
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+            gap:20px;
+        }
+
+        .item-card{
+            background:white;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.15);
+            transition:0.3s;
+        }
+
+        .item-card:hover{
+            transform:scale(1.04);
+        }
+
+        .item-card img{
+            width:100%;
+            height:150px;
+            object-fit:cover;
+            border-radius:8px;
+        }
+
+        /* SIMPLE FADE ANIMATION */
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+        .container{
+            animation:fadeIn 1s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>University Lost & Found Portal</h1>
+        <nav>
+            <ul>
+                <li><a href="#report">Report Item</a></li>
+                <li><a href="#found">Found Items</a></li>
+                <li><a href="#table">List View</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- REPORT FORM -->
+    <div class="container" id="report">
+        <h2>Report Lost / Found Item</h2>
+
+        <form>
+            <div>
+                <label>Your Name:</label>
+                <input type="text" placeholder="Enter your name" required>
+            </div>
+
+            <div>
+                <label>Contact Number:</label>
+                <input type="text" placeholder="Enter phone number" required>
+            </div>
+
+            <div>
+                <label>Item Status:</label>
+                <select required>
+                    <option>Lost</option>
+                    <option>Found</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Item Category:</label>
+                <select>
+                    <option>Mobile Phone</option>
+                    <option>ID Card</option>
+                    <option>Bag</option>
+                    <option>Books</option>
+                    <option>Others</option>
+                </select>
+            </div>
+
+            <div class="full">
+                <label>Item Description:</label>
+                <textarea rows="4" placeholder="Describe the item..."></textarea>
+            </div>
+
+            <div class="full">
+                <label>Upload Image:</label>
+                <input type="file" accept="image/*">
+            </div>
+
+            <div class="full">
+                <button type="submit">Submit Report</button>
+            </div>
+        </form>
+    </div>
+
+
+    <!-- FOUND ITEMS IMAGE GRID -->
+    <div class="container" id="found">
+        <h2>Latest Found Items</h2>
+
+        <div class="grid">
+            <div class="item-card">
+                <img src="https://via.placeholder.com/200" alt="Found Item">
+                <p><b>Black Wallet</b></p>
+                <p>Found near Library</p>
+            </div>
+
+            <div class="item-card">
+                <img src="https://via.placeholder.com/200" alt="Found Item">
+                <p><b>ID Card</b></p>
+                <p>Found in Main Gate</p>
+            </div>
+
+            <div class="item-card">
+                <img src="https://via.placeholder.com/200" alt="Found Item">
+                <p><b>Blue Bag</b></p>
+                <p>Found in Canteen</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- TABLE VIEW -->
+    <div class="container" id="table">
+        <h2>All Items (Table Format)</h2>
+
+        <table>
+            <tr>
+                <th>Item</th>
+                <th>Status</th>
+                <th>Location</th>
+                <th>Contact</th>
+            </tr>
+            <tr>
+                <td>Wallet</td>
+                <td>Found</td>
+                <td>Library</td>
+                <td>9876543210</td>
+            </tr>
+            <tr>
+                <td>College ID</td>
+                <td>Lost</td>
+                <td>Ground</td>
+                <td>9123456780</td>
+            </tr>
+            <tr>
+                <td>Bag</td>
+                <td>Found</td>
+                <td>Canteen</td>
+                <td>999887766</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
